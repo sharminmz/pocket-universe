@@ -69,11 +69,51 @@
   #orb.show { display: block; }
   #place { top: calc(62px + env(safe-area-inset-top, 0px)) !important; }
   body.orbiting .hf, body:not(.orbiting) .ho { display: none; }
-  body.touch #dest { inset-block-end: calc(214px + env(safe-area-inset-bottom, 0px)); }
   #hintT { display: none; font-size: 13px; opacity: .7; text-shadow: 0 1px 6px #000; width: 100%; text-align: center; }
   body.touch #hint { display: none; } body.touch #hintT { display: block; } body.touch #hud { justify-content: center; }
-  @media (max-width: 640px) { .hb { padding: 7px 11px; font-size: 12px; } #btns { flex-wrap: wrap; justify-content: center; }
-    #stick, #updown { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); } body.touch #dest { inset-block-end: calc(268px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 640px) { .hb { padding: 7px 11px; font-size: 12px; } #btns { flex-wrap: wrap; justify-content: center; } }
+  /* ---- controls redesign ---- */
+  #stick { pointer-events: none; left: 0; top: 0; bottom: auto; opacity: 0; transition: opacity .25s; }
+  #stick.ghost, #stick.act { opacity: 1; }
+  #stick.ghost { opacity: .42; }
+  #stick::before, #stick::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(244,234,217,.22); }
+  #stick::before { width: 1px; height: 54%; transform: translate(-50%,-50%); } #stick::after { height: 1px; width: 54%; transform: translate(-50%,-50%); }
+  body.touch.started #stick { display: block; }
+  #updown { display: none; flex-direction: column; gap: 10px; align-items: flex-end; }
+  body.touch.started #updown { display: flex; }
+  #updown button { margin-top: 0; }
+  #updown #bBoost { width: 54px; height: 54px; font-size: 20px; }
+  #updown #bBoost.on { border-color: rgba(241,184,102,.9); color: var(--gold); background: rgba(241,184,102,.18); }
+  #mode { position: fixed; top: calc(62px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 4; pointer-events: none;
+    font-size: 13px; padding: 6px 15px; border-radius: 999px; background: rgba(8,10,20,.5); border: 1px solid rgba(244,234,217,.2); backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .35s; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; }
+  #mode.on { opacity: .92; }
+  #place { top: calc(100px + env(safe-area-inset-top, 0px)) !important; }
+  #tip { position: fixed; z-index: 5; pointer-events: none; font-size: 13px; padding: 5px 12px; border-radius: 999px; background: rgba(8,10,20,.72);
+    border: 1px solid rgba(241,184,102,.6); color: var(--gold); opacity: 0; transition: opacity .15s; transform: translate(14px, 14px); }
+  #tip.on { opacity: 1; }
+  canvas.pick { cursor: pointer; }
+  #help { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(580px, 92vw); max-height: 88vh; overflow-y: auto;
+    padding: 24px 28px 20px; border-radius: 20px; background: rgba(8,10,20,.82); border: 1px solid rgba(244,234,217,.22); backdrop-filter: blur(12px);
+    display: none; touch-action: pan-y; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
+  #help.on { display: block; }
+  #help h2 { margin: 0 0 12px; font: 300 22px Georgia, serif; letter-spacing: .12em; text-align: center; }
+  #help .r { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid rgba(244,234,217,.09); font-size: 14.5px; line-height: 1.45; }
+  #help .r b { font-weight: 500; color: var(--gold); text-align: right; white-space: nowrap; }
+  #help kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; display: inline-block; border: 1px solid rgba(244,234,217,.4); border-radius: 5px; padding: 1px 7px; margin: 0 2px; }
+  #help .x { display: block; margin: 16px auto 0; }
+  body.touch .hd, body:not(.touch) .ht { display: none !important; }
+  body.touch #hud { inset: calc(10px + env(safe-area-inset-top, 0px)) 0 auto 0; padding: 0 10px; align-items: flex-start; }
+  body.touch #hintT { display: none; } body.touch #bFull { display: none; }
+  body.touch #btns { flex-wrap: wrap; gap: 6px; justify-content: center; }
+  body.touch .hb { padding: 6px 11px; font-size: 12.5px; }
+  body.touch #btns { gap: 5px; }
+  body.touch #mode { top: calc(52px + env(safe-area-inset-top, 0px)); font-size: 12px; }
+  body.touch #place { top: calc(86px + env(safe-area-inset-top, 0px)) !important; }
+  body.touch #orb { top: auto; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); padding: 12px 26px; font-size: 15px; background: rgba(8,10,20,.6); }
+  body.touch #dest { inset: calc(54px + env(safe-area-inset-top, 0px)) 0 auto 0; max-height: 62vh; background: rgba(2,3,8,.55); backdrop-filter: blur(8px); padding-top: 12px; padding-bottom: 12px; border-radius: 0 0 18px 18px; }
+  body.touch .hb { min-height: 34px; }
+  #updown { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
   #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 30px; text-align: center;
     background: #020308; z-index: 9; font-size: 16px; line-height: 2; white-space: pre-wrap; }
   @media (max-width: 640px) { #hint { display: none; } #hud { justify-content: center; } }
@@ -92,23 +132,46 @@
 
 <div id="hud">
   <div id="hint">
-    <span class="hf"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · drag to look · <kbd>Space</kbd> / <kbd>C</kbd> up and down · <kbd>Shift</kbd> faster · <kbd>O</kbd> orbit a world</span>
+    <span class="hf">Press <kbd>H</kbd> for all controls · <b>click a world</b> to fly there</span>
     <span class="ho">Drag to circle it · <kbd>W</kbd> / <kbd>S</kbd> or scroll: closer and away · <kbd>A</kbd> / <kbd>D</kbd> around · <kbd>O</kbd> fly free</span>
   </div>
   <div id="hintT"><span class="hf">Drag to look · use the stick to fly · ▲ ▼ up and down</span><span class="ho">Drag to circle it · stick up / down: closer and away · pinch to zoom</span></div>
   <div id="btns">
-    <button class="hb" id="bDest">Destinations</button>
+    <button class="hb" id="bDest"><span class="hd">Destinations</span><span class="ht">Go to</span></button>
     <button class="hb on" id="bTour" title="T">Autopilot</button>
     <button class="hb" id="bNames" title="L">Names</button>
     <button class="hb on" id="bSound" title="M">Sound</button>
     <button class="hb" id="bFull" title="F">Fullscreen</button>
+    <button class="hb" id="bHelp" title="H">Controls</button>
   </div>
 </div>
 
 <div id="dest"></div>
 <button class="hb" id="orb" title="O">Orbit</button>
 <div id="stick" aria-label="Move"><div id="knob"></div></div>
-<div id="updown"><button id="bUp" aria-label="Up">▲</button><button id="bDown" aria-label="Down">▼</button></div>
+<div id="updown"><button id="bBoost" aria-label="Boost">⚡</button><button id="bUp" aria-label="Up">▲</button><button id="bDown" aria-label="Down">▼</button></div>
+<div id="mode"></div><div id="tip"></div>
+<div id="help" role="dialog" aria-label="Controls">
+  <h2>HOW TO FLY</h2>
+  <div class="hd">
+    <div class="r"><span>Move</span><b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></b></div>
+    <div class="r"><span>Look around</span><b>drag with the mouse</b></div>
+    <div class="r"><span>Up / down</span><b><kbd>Space</kbd> <kbd>C</kbd></b></div>
+    <div class="r"><span>Faster</span><b>hold <kbd>Shift</kbd> or use the wheel</b></div>
+    <div class="r"><span>Fly to a world</span><b>click it, or use Destinations</b></div>
+    <div class="r"><span>Circle a world</span><b><kbd>O</kbd> · drag · wheel to zoom</b></div>
+    <div class="r"><span>Autopilot · sound · names</span><b><kbd>T</kbd> <kbd>M</kbd> <kbd>L</kbd></b></div>
+  </div>
+  <div class="ht">
+    <div class="r"><span>Fly and turn</span><b>left thumb: the stick</b></div>
+    <div class="r"><span>Look around</span><b>right thumb: drag</b></div>
+    <div class="r"><span>Up / down</span><b>▲ ▼ buttons</b></div>
+    <div class="r"><span>Faster</span><b>hold ⚡</b></div>
+    <div class="r"><span>Fly to a world</span><b>tap it, or “Go to”</b></div>
+    <div class="r"><span>Circle a world</span><b>Orbit button · pinch to zoom</b></div>
+  </div>
+  <button class="hb x" id="bHelpOk">Got it</button>
+</div>
 
 <div id="err"></div>
 
@@ -667,9 +730,10 @@ function path(u) {
   return o;
 }
 const cam = { pos: path(0), yaw: 0, pitch: 0, vel: [0, 0, 0], fwd: norm([20, -5, -80]) };
-let tour = true, tourU = 0, go = null, orbit = null, jx = 0, jy = 0, idle = 9, orbZoom = 1; const orbDrag = [0, 0];
+let tour = true, tourU = 0, go = null, orbit = null, jx = 0, jy = 0, idle = 9, orbZoom = 1, spd = 1; const orbDrag = [0, 0];
 const mkOrbit = (c, r) => ({ c, r, min: r ? r * .04 : 4, max: Math.max(r * 60, 400) });
 const keys = new Set();
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const FOV = 62 * Math.PI / 180;
 
 function basis() {
@@ -714,14 +778,15 @@ function update(dt) {
     if (w > 0) { const tb = norm(sub(nb.p, cam.pos)); tgt = norm(tgt.map((v, i) => v + (tb[i] - v) * w * w * (3 - 2 * w))); }
     aim(tgt, .8, dt); cam.vel = cam.fwd.map(v => v * speed);
   } else {
-    const { F, R } = basis(); let f = -jy, r = jx, u = 0;
+    if (jx) cam.yaw += jx * Math.abs(jx) * 1.9 * dt;   // stick left / right turns (like a game pad)
+    const { F, R } = basis(); let f = -jy, r = orbit ? jx : 0, u = 0;
     if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
     if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
     if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1;
     if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1;
     if (keys.has('Space') || keys.has('KeyE')) u += 1;
     if (keys.has('KeyC') || keys.has('KeyQ')) u -= 1;
-    const boost = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 3.5 : 1;
+    const boost = ((keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 3.5 : 1) * (orbit ? 1 : spd);
     if (orbit) { // circle a world: drag or A/D go around it, forward/back move closer or away, the camera always faces it
       const o = orbit, v = sub(cam.pos, o.c); let dist = Math.max(len(v), 1e-3);
       let az = Math.atan2(v[2], v[0]), el = Math.asin(Math.max(-1, Math.min(1, v[1] / dist)));
@@ -763,7 +828,7 @@ function goTo(d) {
   setTour(false); orbit = null;
   const dist = len(sub(d.pos, cam.pos)), lift = Math.min(dist * .28, 260);
   const mid = cam.pos.map((v, i) => (v + d.pos[i]) / 2 + (i === 1 ? lift : 0));
-  go = { t: 0, T: Math.max(3, Math.min(9, dist / 120)), from: cam.pos.slice(), mid, to: d.pos, look: d.look, r: d.r };
+  go = { name: d.name, t: 0, T: Math.max(3, Math.min(9, dist / 120)), from: cam.pos.slice(), mid, to: d.pos, look: d.look, r: d.r };
 }
 function toggleOrbit() {
   if (tour || go) setTour(false);
@@ -774,7 +839,20 @@ function orbUi() { // the Orbit / Fly free button appears near a world
   const near = !orbit && started && !tour && !go && (() => { const { nb, ds } = nearest(cam.pos); return ds < nb.r * 8; })();
   const st = !started || tour || go ? '' : orbit ? 'Fly free' : near ? 'Orbit' : '';
   if (st !== orbState) { orbState = st; const b = $('orb'); b.textContent = st || 'Orbit'; b.classList.toggle('show', !!st); document.body.classList.toggle('orbiting', st === 'Fly free'); }
+  modeUi();
 }
+let modeTxt = '', toastT = 0;
+function modeUi() {
+  if (!started) return;
+  const T = document.body.classList.contains('touch'), el = $('mode');
+  let t = '';
+  if (toastT > performance.now()) return;
+  if (tour) t = T ? 'Autopilot · touch the screen to take control' : 'Autopilot · drag or press W to take control';
+  else if (go) t = 'Flying to ' + go.name + '…';
+  else if (orbit) { const nb = nearest(cam.pos).nb; t = 'Circling ' + nb.name + (T ? ' · drag to move around it' : ' · drag to move around it · O to leave'); }
+  if (t !== modeTxt) { modeTxt = t; if (t) el.textContent = t; el.classList.toggle('on', !!t); }
+}
+function toast(t) { const el = $('mode'); el.textContent = t; el.classList.add('on'); modeTxt = '\0'; toastT = performance.now() + 1300; setTimeout(modeUi, 1350); }
 
 // matrices (column-major)
 function viewProj(B, aspect) {
@@ -915,59 +993,103 @@ function setMute(m) {
 }
 
 // ---------------------------------------------------------------- input
+const stick = $('stick'), knob = $('knob'); let stickId = null, stickC = [0, 0];
+const SR = 62;                                                      // stick radius in px
+const stickHome = () => [Math.max(86, innerWidth * .24), innerHeight - Math.max(150, innerHeight * .2)];
+function stickPlace(c) { stick.style.transform = `translate(${c[0] - SR}px,${c[1] - SR}px)`; }
+function stickGhost() { if (!document.body.classList.contains('touch') || !started) return; stickPlace(stickHome()); stick.className = 'ghost'; knob.style.transform = ''; }
+function stickMove(e) {
+  let x = (e.clientX - stickC[0]) / SR, y = (e.clientY - stickC[1]) / SR; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
+  if (Math.hypot(x, y) < .14) x = y = 0;                            // dead zone so a resting thumb does not drift
+  jx = x; jy = y; knob.style.transform = `translate(${x * SR * .62}px,${y * SR * .62}px)`;
+}
+function stickEnd() { stickId = null; jx = jy = 0; stickGhost(); }
+function pick(x, y) {                                               // which world (if any) is under this screen point
+  const { F, R, U } = basis(), th = Math.tan(FOV / 2), w = innerWidth, h = innerHeight; let best = null, bz = 1e9;
+  for (const d of DEST) {
+    if (d.name === 'Nebula') continue;
+    const v = sub(d.look, cam.pos), z = dot3(v, F); if (z <= .01) continue;
+    const sx = (dot3(v, R) / z / (th * w / h) + 1) / 2 * w, sy = (1 - dot3(v, U) / z / th) / 2 * h;
+    const rp = d.r ? d.r / z / th * h / 2 : 0, hit = Math.max(rp * 1.06, d.r ? 30 : 46);
+    if (Math.hypot(x - sx, y - sy) < hit && z < bz) { bz = z; best = d; }
+  }
+  return best;
+}
+const tip = $('tip');
+function hover(e) {
+  if (e.pointerType !== 'mouse' || !started || go) { tip.classList.remove('on'); canvas.classList.remove('pick'); return; }
+  const d = pick(e.clientX, e.clientY), cur = orbit && d && nearest(cam.pos).nb.name === d.name ? null : d;
+  canvas.classList.toggle('pick', !!cur);
+  if (cur) { tip.textContent = 'Fly to ' + cur.name; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.add('on'); } else tip.classList.remove('on');
+}
 const ptrs = new Map(); let pinch = 0;
 canvas.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch') document.body.classList.add('touch');
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinch = 0; canvas.classList.add('drag');
+  hideHelp();
+  if (e.pointerType === 'touch') { document.body.classList.add('touch'); if (stickId === null && started && !pickBtn(e) && e.clientX < innerWidth * .5 && e.clientY > innerHeight * .2) {
+    stickId = e.pointerId; stickC = [e.clientX, e.clientY]; stickPlace(stickC); stick.className = 'act'; stickMove(e); if (tour || go) setTour(false);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {} return; } }
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: false }); pinch = 0; canvas.classList.add('drag');
   try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
 });
+const pickBtn = () => false;
 canvas.addEventListener('pointermove', e => {
-  const p = ptrs.get(e.pointerId); if (!p) return;
+  if (e.pointerId === stickId) { stickMove(e); return; }
+  const p = ptrs.get(e.pointerId); if (!p) { hover(e); return; }
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > 8) p.moved = true;
   if (ptrs.size >= 2) { // two fingers: pinch to move closer or away while orbiting
     const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
     if (pinch && orbit) orbZoom *= pinch / Math.max(d, 1);
     pinch = d; return;
   }
-  if (!dx && !dy) return;
+  if (!dx && !dy || !p.moved) return;
   if (tour || go) setTour(false);
-  if (orbit) { orbDrag[0] += dx; orbDrag[1] += dy; }
-  else { cam.yaw += dx * .0032; cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch - dy * .0032)); }
+  const k = e.pointerType === 'touch' ? 1.25 : 1;
+  if (orbit) { orbDrag[0] += dx * k; orbDrag[1] += dy * k; }
+  else { cam.yaw += dx * .0032 * k; cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch - dy * .0032 * k)); }
 });
-const up = e => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) canvas.classList.remove('drag'); };
+const up = e => {
+  if (e.pointerId === stickId) { stickEnd(); return; }
+  const p = ptrs.get(e.pointerId);
+  if (p && e.type === 'pointerup' && !p.moved && ptrs.size === 1 && performance.now() - p.t < 450 && started) {   // a tap or click on a world flies there
+    const d = pick(e.clientX, e.clientY); if (d && !(orbit && nearest(cam.pos).nb.name === d.name)) { goTo(d); destEl.classList.remove('on'); $('bDest').classList.remove('on'); }
+  }
+  ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) canvas.classList.remove('drag');
+};
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
-canvas.addEventListener('wheel', e => { if (orbit) { orbZoom *= Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004); e.preventDefault(); } }, { passive: false });
+canvas.addEventListener('wheel', e => {
+  const dy = Math.max(-60, Math.min(60, e.deltaY));
+  if (orbit) { orbZoom *= Math.exp(dy * .004); e.preventDefault(); }
+  else if (started && !tour && !go) { spd = Math.max(.25, Math.min(8, spd * Math.exp(-dy * .004))); toast('Speed ×' + spd.toFixed(spd < 1 ? 2 : 1)); e.preventDefault(); }
+}, { passive: false });
 if (COARSE) document.body.classList.add('touch');
-const stick = $('stick'), knob = $('knob'); let stickId = null;
-function stickMove(e) {
-  const b = stick.getBoundingClientRect(), R = b.width / 2;
-  let x = (e.clientX - b.left - R) / R, y = (e.clientY - b.top - R) / R; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
-  if (Math.hypot(x, y) < .12) x = y = 0;   // small dead zone so a resting thumb does not drift
-  jx = x; jy = y; knob.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`;
-}
-stick.addEventListener('pointerdown', e => { stickId = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch (_) {} if (tour || go) setTour(false); stickMove(e); e.preventDefault(); });
-stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
-const stickEnd = e => { if (e.pointerId === stickId) { stickId = null; jx = jy = 0; knob.style.transform = ''; } };
-stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd); stick.addEventListener('lostpointercapture', stickEnd);
-[['bUp', 'Space'], ['bDown', 'KeyC']].forEach(([id, code]) => {
-  const b = $(id), off = () => keys.delete(code);
-  b.addEventListener('pointerdown', e => { keys.add(code); if (tour || go) setTour(false); e.preventDefault(); });
-  b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+[['bUp', 'Space'], ['bDown', 'KeyC'], ['bBoost', 'ShiftLeft']].forEach(([id, code]) => {
+  const b = $(id), off = () => { keys.delete(code); b.classList.remove('on'); };
+  b.addEventListener('pointerdown', e => { keys.add(code); b.classList.add('on'); if (tour || go) setTour(false); e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (_) {} });
+  b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
 });
+function showHelp() { $('help').classList.add('on'); $('bHelp').classList.add('on'); }
+function hideHelp() { $('help').classList.remove('on'); $('bHelp').classList.remove('on'); clearTimeout(helpT); }
+let helpT = 0;
+$('bHelp').onclick = e => { $('help').classList.contains('on') ? hideHelp() : showHelp(); e.currentTarget.blur(); };
+$('bHelpOk').onclick = hideHelp;
 $('orb').onclick = e => { toggleOrbit(); e.currentTarget.blur(); };
 const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyC', 'KeyQ', 'KeyE'];
 window.addEventListener('keydown', e => {
   if (!started || e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
-  if (MOVE.includes(e.code)) { keys.add(e.code); if (tour || go) setTour(false); e.preventDefault(); }
+  if (MOVE.includes(e.code)) { hideHelp(); keys.add(e.code); if (tour || go) setTour(false); e.preventDefault(); }
   else if (e.code.startsWith('Shift')) keys.add(e.code);
   else if (e.code === 'KeyT') setTour(!tour);
   else if (e.code === 'KeyM') setMute(!muted);
   else if (e.code === 'KeyF') fullscreen();
   else if (e.code === 'KeyL') setLabels(!labels);
   else if (e.code === 'KeyO') toggleOrbit();
+  else if (e.code === 'KeyH' || e.code === 'Slash') { $('help').classList.contains('on') ? hideHelp() : showHelp(); }
+  else if (e.code === 'Escape') hideHelp();
 });
 window.addEventListener('keyup', e => keys.delete(e.code));
-window.addEventListener('blur', () => { keys.clear(); ptrs.clear(); jx = jy = 0; });
+window.addEventListener('resize', () => { if (stickId === null) stickGhost(); });
+window.addEventListener('blur', () => { keys.clear(); ptrs.clear(); jx = jy = 0; stickId = null; stickGhost(); });
 function setLabels(on) { labels = on; $('bNames').classList.toggle('on', on); if (!on) { placeName = ''; clearTimeout(placeT); $('place').classList.remove('on'); } }
 function fullscreen() {
   try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch (_) {}
@@ -978,7 +1100,7 @@ $('bNames').onclick = e => { setLabels(!labels); e.currentTarget.blur(); };
 $('bFull').onclick = e => { fullscreen(); e.currentTarget.blur(); };
 $('begin').onclick = e => {
   started = true; document.body.classList.add('started'); $('intro').classList.add('gone'); $('hud').classList.add('on'); e.currentTarget.blur();
-  startAudio();
+  startAudio(); stickGhost(); showHelp(); helpT = setTimeout(hideHelp, 11000);
 };
 
 // test hook

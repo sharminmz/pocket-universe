@@ -8,8 +8,9 @@ There are no images, no 3D models, no sound files and no libraries. Everything y
 
 ![Pocket Universe](docs/screenshots/earth.jpg)
 
-**▶ Live demo:** `https://YOUR-USERNAME.github.io/pocket-universe/`
-**▶ Video:** `YOUR-YOUTUBE-LINK`
+**▶ Fly it now:** https://sharminmz.github.io/pocket-universe/
+
+**🎬 Watch the video:** https://www.youtube.com/watch?v=zu0ws2Lqkm0
 
 ## Try it
 
@@ -19,19 +20,21 @@ It needs a browser with WebGL2: any recent Chrome, Edge, Firefox or Safari. A la
 
 ## Controls
 
+Press **H** (or the **Controls** button) at any time to see this list in the game.
+
 | Input | Action |
 | --- | --- |
 | `W` `A` `S` `D` | Move |
-| Drag with the mouse (or one finger) | Look around |
+| Drag with the mouse | Look around |
 | `Space` / `C` | Up / down |
-| `Shift` | Fly faster |
+| `Shift` or the mouse wheel | Fly faster (the wheel sets your speed) |
+| **Click a world** | Fly straight to it |
 | `O` or the **Orbit** button | Circle the nearest world; again to fly free |
 | `T` | Autopilot on / off (a guided tour of everything) |
 | `L` | Show / hide the names of places |
-| `M` | Sound on / off |
-| `F` | Fullscreen |
+| `M` / `F` / `H` | Sound / fullscreen / controls |
 
-On a phone or tablet, an on-screen stick moves you and ▲ ▼ go up and down.
+**On a phone or tablet:** hold the left thumb anywhere on the left half of the screen to get a stick (push up to fly forward, left or right to turn), and drag with the right thumb to look around. ▲ ▼ go up and down, hold ⚡ to go faster, and tap any world to fly to it. The buttons along the top open the destination list, autopilot, names, sound and this help.
 
 **Orbit mode.** Near a planet or moon an **Orbit** button appears. While orbiting, drag to circle the world, and push forward or back (stick, `W` / `S`, scroll or pinch) to move closer or away. The camera always faces it. Press **Fly free** to leave.
 
@@ -80,7 +83,7 @@ Everything lives in [`index.html`](index.html): markup, styles, shaders and logi
 1. Create a public repository and upload these files.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-4. After a minute the page is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+4. After a minute the page is live at `https://YOUR-GITHUB-NAME.github.io/REPOSITORY-NAME/`.
 
 ## Making the trailer
 
